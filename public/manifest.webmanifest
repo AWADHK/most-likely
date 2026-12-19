@@ -1,0 +1,11 @@
+{
+  "name": "من الأكثر احتمالاً؟ Who's Most Likely To?",
+  "short_name": "الأكثر احتمالاً",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0b0a1a",
+  "theme_color": "#0b0a1a",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
