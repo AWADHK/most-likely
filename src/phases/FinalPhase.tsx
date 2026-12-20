@@ -52,7 +52,7 @@ export function FinalPhase({ data, roomId, me, isOwner, run }: PhaseProps) {
       {competitive ? (
         <>
           <div className="text-center">
-            <div className="text-sm font-bold uppercase tracking-widest text-white/50">{winners.length > 1 ? d.champions : d.champion}</div>
+            <div className="text-sm font-bold uppercase tracking-widest text-ink/50">{winners.length > 1 ? d.champions : d.champion}</div>
             <h2 className={`font-display ${winners.length > 1 ? 'text-2xl' : 'text-4xl'}`} dir="auto">{winners.map((w) => w.name).join(' · ') || '—'}</h2>
           </div>
           <div className="flex items-end justify-center gap-3 pt-2">
@@ -70,7 +70,7 @@ export function FinalPhase({ data, roomId, me, isOwner, run }: PhaseProps) {
                   <span className="text-3xl">{['🥇', '🥈', '🥉'][p.rank - 1] ?? ''}</span>
                   <Avatar avatar={p.avatar} size={place === 0 ? 72 : 56} ring={place === 0} />
                   <div className="w-full truncate text-center text-sm font-bold" dir="auto">{p.name}</div>
-                  <div className={`w-full rounded-t-2xl bg-gradient-to-t from-violet-600/50 to-cyan-400/40 ${heights[slot]} grid place-items-center text-xl font-black`}>
+                  <div className={`w-full rounded-t-xl border-[3px] border-b-0 border-ink bg-sky-300 ${heights[slot]} grid place-items-center text-xl font-black`}>
                     {p.score}
                   </div>
                 </motion.div>
@@ -81,7 +81,7 @@ export function FinalPhase({ data, roomId, me, isOwner, run }: PhaseProps) {
             <Card className="space-y-1.5 p-3">
               {ranked.slice(3).map((p) => (
                 <div key={p.user_id} className="flex items-center gap-3 rounded-xl px-2 py-1.5">
-                  <span className="w-6 text-center font-bold text-white/50">{p.rank}</span>
+                  <span className="w-6 text-center font-bold text-ink/50">{p.rank}</span>
                   <Avatar avatar={p.avatar} size={30} />
                   <span className="flex-1 truncate font-bold" dir="auto">{p.name}</span>
                   <span className="font-black tabular-nums">{p.score}</span>
@@ -100,7 +100,7 @@ export function FinalPhase({ data, roomId, me, isOwner, run }: PhaseProps) {
               <motion.div key={c.name + i} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2 + i * 0.15, type: 'spring' }} className="flex w-24 flex-col items-center gap-1">
                 <Avatar avatar={c.avatar} size={i === 0 ? 72 : 56} ring={i === 0} />
                 <div className="w-full truncate text-center font-bold" dir="auto">{c.name}</div>
-                <div className="text-xs text-amber-200">{t(d.timesTop, { n: c.n })}</div>
+                <div className="text-xs text-amber-700">{t(d.timesTop, { n: c.n })}</div>
               </motion.div>
             ))}
           </div>
@@ -112,9 +112,9 @@ export function FinalPhase({ data, roomId, me, isOwner, run }: PhaseProps) {
           <h3 className="mb-3 text-lg font-extrabold">📜 {d.titles}</h3>
           <ol className="space-y-2">
             {verdicts.map((v, i) => (
-              <li key={i} className="rounded-xl bg-white/5 p-2.5 text-sm">
-                <div className="text-white/60" dir="auto">{v.q}</div>
-                <div className="mt-1 font-bold text-amber-200" dir="auto">{v.names.length ? `👑 ${v.names.join(' · ')}` : '—'}</div>
+              <li key={i} className="rounded-xl bg-ink/5 p-2.5 text-sm">
+                <div className="text-ink/60" dir="auto">{v.q}</div>
+                <div className="mt-1 font-bold text-amber-700" dir="auto">{v.names.length ? `👑 ${v.names.join(' · ')}` : '—'}</div>
               </li>
             ))}
           </ol>
@@ -123,7 +123,7 @@ export function FinalPhase({ data, roomId, me, isOwner, run }: PhaseProps) {
 
       {results && (
         <div className="text-center">
-          <button type="button" onClick={() => setShowLast((x) => !x)} className="text-sm font-bold text-white/60 hover:text-white">
+          <button type="button" onClick={() => setShowLast((x) => !x)} className="text-sm font-bold text-ink/60 hover:text-ink">
             {showLast ? '▴' : '▾'} {d.phaseNames.results} · {t(d.roundNoLimit, { n: results.round_no })}
           </button>
           {showLast && <div className="mt-3 text-start"><ResultsView results={results} players={state!.players} me={me} competitive={competitive} fresh={false} /></div>}
@@ -140,7 +140,7 @@ export function FinalPhase({ data, roomId, me, isOwner, run }: PhaseProps) {
           <Button size="lg" variant="secondary" onClick={() => run(() => api.backToLobby(roomId))}>🏠 {d.backToLobby}</Button>
         </div>
       ) : (
-        <div className="rounded-2xl bg-white/5 p-4 text-center font-bold text-white/70">⏳ {d.waitingHostNext}</div>
+        <div className="rounded-2xl bg-ink/5 p-4 text-center font-bold text-ink/70">⏳ {d.waitingHostNext}</div>
       )}
     </div>
   );

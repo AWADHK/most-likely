@@ -6,30 +6,30 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-gradient-to-r from-cyan-400 via-violet-500 to-rose-500 text-white shadow-lg shadow-violet-500/30 hover:brightness-110',
-  secondary: 'bg-white/10 text-white hover:bg-white/15 border border-white/10',
-  ghost: 'bg-transparent text-white/80 hover:bg-white/10',
-  danger: 'bg-rose-500/90 text-white hover:bg-rose-500',
+    'bg-amber-300 text-ink border-[3px] border-ink pop-shadow hover:bg-amber-200',
+  secondary: 'bg-paper text-ink border-[3px] border-ink pop-shadow-sm hover:bg-sky-100',
+  ghost: 'bg-transparent text-ink/80 hover:bg-ink/10',
+  danger: 'bg-rose-400 text-ink border-[3px] border-ink pop-shadow hover:bg-rose-300',
 };
 
 export function Button({
   variant = 'primary', size = 'md', className = '', loading, children, onClick, disabled, ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: 'sm' | 'md' | 'lg'; loading?: boolean }) {
-  const sizes = { sm: 'h-9 px-3 text-sm rounded-xl', md: 'h-12 px-5 text-base rounded-2xl', lg: 'h-14 px-6 text-lg rounded-2xl' };
+  const sizes = { sm: 'h-9 px-3 text-sm rounded-lg', md: 'h-12 px-5 text-base rounded-xl', lg: 'h-14 px-6 text-lg rounded-xl' };
   return (
     <button
       {...rest}
       disabled={disabled || loading}
       onClick={(e) => { play('click'); onClick?.(e); }}
-      className={`inline-flex items-center justify-center gap-2 font-bold transition active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none select-none ${sizes[size]} ${variants[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 font-bold transition active:translate-x-[3px] active:translate-y-[3px] active:shadow-none disabled:opacity-50 disabled:pointer-events-none select-none ${sizes[size]} ${variants[variant]} ${className}`}
     >
-      {loading ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : children}
+      {loading ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-ink/40 border-t-ink" /> : children}
     </button>
   );
 }
 
 export function Card({ className = '', children }: { className?: string; children: ReactNode }) {
-  return <div className={`rounded-3xl border border-white/10 bg-white/[0.06] backdrop-blur-xl ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl border-[3px] border-ink bg-paper pop-shadow ${className}`}>{children}</div>;
 }
 
 export function Modal({ open, onClose, title, children, wide }: {
@@ -39,14 +39,14 @@ export function Modal({ open, onClose, title, children, wide }: {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/50 p-0 sm:p-4"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onClick={onClose}
         >
           <motion.div
             role="dialog"
             aria-modal="true"
-            className={`w-full ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'} max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-white/10 bg-[#15122b] p-5 shadow-2xl`}
+            className={`w-full ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'} max-h-[88vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border-[3px] border-ink bg-paper p-5 pop-shadow-lg`}
             initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 60, opacity: 0 }}
             transition={{ type: 'spring', damping: 26, stiffness: 300 }}
             onClick={(e) => e.stopPropagation()}
@@ -54,7 +54,7 @@ export function Modal({ open, onClose, title, children, wide }: {
             {title && (
               <div className="mb-4 flex items-center justify-between gap-3">
                 <h2 className="text-xl font-extrabold">{title}</h2>
-                <button onClick={onClose} className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-lg hover:bg-white/20" aria-label="close">✕</button>
+                <button onClick={onClose} className="grid h-9 w-9 place-items-center rounded-full border-2 border-ink bg-rose-300 text-lg font-black hover:bg-rose-400" aria-label="close">✕</button>
               </div>
             )}
             {children}
@@ -85,8 +85,8 @@ export function Chip({ active, onClick, children, disabled }: { active: boolean;
       type="button"
       disabled={disabled}
       onClick={() => { play('click'); onClick?.(); }}
-      className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition disabled:cursor-default ${
-        active ? 'border-violet-400 bg-violet-500/25 text-white' : 'border-white/15 bg-white/5 text-white/60 hover:text-white'
+      className={`rounded-full border-2 px-3 py-1.5 text-sm font-bold transition disabled:cursor-default ${
+        active ? 'border-ink bg-sky-300 text-ink' : 'border-ink/30 bg-paper text-ink/60 hover:text-ink'
       }`}
     >
       {children}
@@ -115,7 +115,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <motion.div
               key={t.id}
               initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -20, opacity: 0 }}
-              className={`rounded-2xl px-4 py-2.5 text-sm font-bold shadow-xl ${t.tone === 'error' ? 'bg-rose-500 text-white' : 'bg-white text-[#16132e]'}`}
+              className={`rounded-xl border-[3px] border-ink px-4 py-2.5 text-sm font-bold pop-shadow-sm ${t.tone === 'error' ? 'bg-rose-400 text-ink' : 'bg-amber-200 text-ink'}`}
             >
               {t.text}
             </motion.div>

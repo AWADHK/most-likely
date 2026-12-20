@@ -19,7 +19,7 @@ export function SuggestBox({ roomId, isOwner, enabled }: { roomId: string; isOwn
     return () => clearInterval(iv);
   }, [load]);
 
-  if (!enabled) return <p className="text-sm text-white/50">{d.suggestOff}</p>;
+  if (!enabled) return <p className="text-sm text-ink/50">{d.suggestOff}</p>;
 
   async function add() {
     const body = text.trim();
@@ -41,8 +41,8 @@ export function SuggestBox({ roomId, isOwner, enabled }: { roomId: string; isOwn
   return (
     <div>
       <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); void add(); }}>
-        <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-black/25 ps-3 focus-within:border-violet-400">
-          <span className="shrink-0 text-sm font-bold text-cyan-200/80">{d.prefix}</span>
+        <div className="flex items-center gap-2 rounded-2xl border-[3px] border-ink bg-paper ps-3 focus-within:bg-sky-50">
+          <span className="shrink-0 text-sm font-bold text-emerald-700">{d.prefix}</span>
           <input
             value={text}
             onChange={(e) => setText(e.target.value.slice(0, 120))}
@@ -55,23 +55,23 @@ export function SuggestBox({ roomId, isOwner, enabled }: { roomId: string; isOwn
         </div>
         <Button type="submit" variant="secondary" size="sm" loading={busy} disabled={text.trim().length < 3}>➕ {d.suggestAdd}</Button>
       </form>
-      {list && list.waiting > 0 && <p className="mt-2 text-xs text-white/50">{t(d.suggestWaiting, { n: list.waiting })}</p>}
+      {list && list.waiting > 0 && <p className="mt-2 text-xs text-ink/50">{t(d.suggestWaiting, { n: list.waiting })}</p>}
       {items.length > 0 && (
         <div className="mt-3">
-          <div className="mb-1.5 text-xs font-bold text-white/60">{isOwner ? d.suggestAll : d.suggestMine}</div>
+          <div className="mb-1.5 text-xs font-bold text-ink/60">{isOwner ? d.suggestAll : d.suggestMine}</div>
           <ul className="space-y-1.5">
             {items.map((s) => (
-              <li key={s.id} className={`flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2 text-sm ${s.used ? 'opacity-50' : ''}`}>
+              <li key={s.id} className={`flex items-center gap-2 rounded-xl bg-ink/5 px-3 py-2 text-sm ${s.used ? 'opacity-50' : ''}`}>
                 <span className="min-w-0 flex-1" dir="auto">
                   <span className="font-bold">{s.body}</span>
-                  {isOwner && !s.mine && <span className="text-white/50"> · {t(d.suggestBy, { name: s.author })}</span>}
+                  {isOwner && !s.mine && <span className="text-ink/50"> · {t(d.suggestBy, { name: s.author })}</span>}
                 </span>
                 {s.used ? (
-                  <span className="text-xs text-white/50">{d.suggestUsed}</span>
+                  <span className="text-xs text-ink/50">{d.suggestUsed}</span>
                 ) : (
                   <button
                     type="button"
-                    className="rounded-lg px-2 py-1 text-xs text-white/60 hover:bg-rose-500/80 hover:text-white"
+                    className="rounded-lg px-2 py-1 text-xs text-ink/60 hover:bg-rose-500/80 hover:text-ink"
                     onClick={() => api.deleteSuggestion(roomId, s.id).then(load).catch(() => toast(d.errors.UNKNOWN, 'error'))}
                   >
                     {d.remove}

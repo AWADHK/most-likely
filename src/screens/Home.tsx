@@ -58,7 +58,7 @@ export function Home({ initialCode, onEnter }: { initialCode: string; onEnter: (
           {['🦊', '🐼', '🦄'].map((e, i) => (
             <motion.div
               key={e}
-              className="absolute top-6 grid h-16 w-16 place-items-center rounded-full text-3xl shadow-xl"
+              className="absolute top-6 grid h-16 w-16 place-items-center rounded-full text-3xl"
               style={{ insetInlineStart: `${i * 30 + 8}%`, background: ['linear-gradient(135deg,#22d3ee,#6366f1)', 'linear-gradient(135deg,#f43f5e,#f97316)', 'linear-gradient(135deg,#a78bfa,#ec4899)'][i], zIndex: i === 1 ? 2 : 1 }}
               animate={{ y: [0, i === 1 ? -10 : -4, 0] }}
               transition={{ repeat: Infinity, duration: 2.2, delay: i * 0.3, ease: 'easeInOut' }}
@@ -75,24 +75,24 @@ export function Home({ initialCode, onEnter }: { initialCode: string; onEnter: (
           </motion.div>
         </div>
         <h1 className="text-gradient font-display text-5xl leading-tight">{d.appName}</h1>
-        <p className="mt-1 text-white/60">{d.tagline}</p>
+        <p className="mt-1 text-ink/60">{d.tagline}</p>
       </motion.div>
 
       <Card className="p-5">
         <div className="mb-4 flex items-center gap-4">
           <button type="button" onClick={() => setPickerOpen(true)} className="relative" aria-label={d.chooseAvatar}>
             <Avatar avatar={avatar} size={72} />
-            <span className="absolute -bottom-1 -end-1 grid h-7 w-7 place-items-center rounded-full bg-white text-sm text-black shadow">✎</span>
+            <span className="absolute -bottom-1 -end-1 grid h-7 w-7 place-items-center rounded-full border-2 border-ink bg-amber-300 text-sm text-ink">✎</span>
           </button>
           <label className="flex-1">
-            <span className="mb-1 block text-sm text-white/60">{d.yourName}</span>
+            <span className="mb-1 block text-sm text-ink/60">{d.yourName}</span>
             <input
               value={name}
               onChange={(e) => setName(e.target.value.slice(0, 20))}
               placeholder={d.namePlaceholder}
               dir="auto"
               maxLength={20}
-              className="h-12 w-full rounded-2xl border border-white/10 bg-black/25 px-4 text-lg font-bold outline-none focus:border-violet-400"
+              className="h-12 w-full rounded-2xl border-[3px] border-ink bg-paper px-4 text-lg font-bold outline-none focus:bg-sky-50"
             />
           </label>
         </div>
@@ -101,8 +101,8 @@ export function Home({ initialCode, onEnter }: { initialCode: string; onEnter: (
           ✨ {d.createRoom}
         </Button>
 
-        <div className="my-4 flex items-center gap-3 text-xs text-white/40">
-          <div className="h-px flex-1 bg-white/10" />{d.orJoin}<div className="h-px flex-1 bg-white/10" />
+        <div className="my-4 flex items-center gap-3 text-xs text-ink/40">
+          <div className="h-px flex-1 bg-ink/10" />{d.orJoin}<div className="h-px flex-1 bg-ink/10" />
         </div>
 
         <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); join(); }}>
@@ -114,7 +114,7 @@ export function Home({ initialCode, onEnter }: { initialCode: string; onEnter: (
             dir="ltr"
             autoCapitalize="characters"
             autoComplete="off"
-            className="h-12 min-w-0 flex-1 rounded-2xl border border-white/10 bg-black/25 px-4 text-center font-mono text-xl font-black tracking-[0.4em] outline-none focus:border-violet-400"
+            className="h-12 min-w-0 flex-1 rounded-2xl border-[3px] border-ink bg-paper px-4 text-center font-mono text-xl font-black tracking-[0.4em] outline-none focus:bg-sky-50"
           />
           <Button type="submit" variant="secondary" disabled={!isValidCode(code) || !nameOk} loading={busy === 'join'}>
             {d.joinRoom}
@@ -122,13 +122,13 @@ export function Home({ initialCode, onEnter }: { initialCode: string; onEnter: (
         </form>
 
         {lastRoom && !initialCode && (
-          <button type="button" onClick={() => join(lastRoom)} className="mt-3 w-full text-center text-sm text-cyan-300 hover:underline">
+          <button type="button" onClick={() => join(lastRoom)} className="mt-3 w-full text-center text-sm text-emerald-700 hover:underline">
             ↩ {t(d.rejoin, { code: lastRoom })}
           </button>
         )}
       </Card>
 
-      <button type="button" onClick={() => setHowOpen(true)} className="mx-auto mt-5 text-sm font-bold text-white/60 hover:text-white">
+      <button type="button" onClick={() => setHowOpen(true)} className="mx-auto mt-5 text-sm font-bold text-ink/60 hover:text-ink">
         ❓ {d.howToPlay}
       </button>
 
@@ -136,8 +136,8 @@ export function Home({ initialCode, onEnter }: { initialCode: string; onEnter: (
         <ol className="space-y-3">
           {d.howSteps.map((s, i) => (
             <li key={i} className="flex gap-3">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-violet-500/30 text-sm font-black">{i + 1}</span>
-              <span className="text-white/80">{s}</span>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-sky-500/30 text-sm font-black">{i + 1}</span>
+              <span className="text-ink/80">{s}</span>
             </li>
           ))}
         </ol>
@@ -166,7 +166,7 @@ function AvatarPicker({ open, value, onClose, onChange }: {
             key={i}
             type="button"
             onClick={() => onChange(makeAvatar(emoji, i))}
-            className={`h-8 w-8 rounded-full ${i === g ? 'ring-2 ring-white ring-offset-2 ring-offset-[#15122b]' : ''}`}
+            className={`h-8 w-8 rounded-full ${i === g ? 'ring-2 ring-ink ring-offset-2 ring-offset-paper' : ''}`}
             style={{ background: `linear-gradient(135deg, ${c[0]}, ${c[1]})` }}
             aria-label={`color ${i + 1}`}
           />
@@ -178,7 +178,7 @@ function AvatarPicker({ open, value, onClose, onChange }: {
             key={e}
             type="button"
             onClick={() => onChange(makeAvatar(e, g))}
-            className={`grid aspect-square place-items-center rounded-xl text-2xl transition hover:bg-white/10 ${parseAvatar(value).emoji === e ? 'bg-white/15' : ''}`}
+            className={`grid aspect-square place-items-center rounded-xl text-2xl transition hover:bg-ink/10 ${parseAvatar(value).emoji === e ? 'bg-ink/15' : ''}`}
           >
             {e}
           </button>

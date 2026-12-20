@@ -21,9 +21,11 @@ export default function App() {
 function Backdrop() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
-      <div className="blob absolute -top-32 -start-24 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl" />
-      <div className="blob absolute top-1/3 -end-32 h-[28rem] w-[28rem] rounded-full bg-violet-600/25 blur-3xl [animation-delay:-6s]" />
-      <div className="blob absolute -bottom-40 start-1/4 h-96 w-96 rounded-full bg-rose-500/15 blur-3xl [animation-delay:-12s]" />
+      {/* comic dots + a few floating shapes in the corners */}
+      <div className="dots absolute inset-0" />
+      <div className="wobble absolute -top-10 -start-10 h-40 w-40 rounded-full border-[3px] border-ink bg-amber-300" />
+      <div className="wobble absolute top-1/3 -end-12 h-32 w-32 rotate-12 rounded-3xl border-[3px] border-ink bg-sky-300 [animation-delay:-3s]" />
+      <div className="wobble absolute -bottom-12 start-1/4 h-36 w-36 rounded-full border-[3px] border-ink bg-rose-300 [animation-delay:-6s]" />
     </div>
   );
 }
@@ -35,7 +37,7 @@ function SetupMissing() {
       <Card className="p-6 text-center">
         <div className="mb-3 text-5xl">🛠️</div>
         <h1 className="mb-2 text-2xl font-black">{d.setupTitle}</h1>
-        <p className="text-white/70">{d.setupBody}</p>
+        <p className="text-ink/70">{d.setupBody}</p>
       </Card>
     </div>
   );
@@ -139,8 +141,8 @@ function Centered({ children }: { children: React.ReactNode }) {
 
 export function Spinner({ label }: { label?: string }) {
   return (
-    <div className="flex flex-col items-center gap-3 text-white/70">
-      <span className="h-10 w-10 animate-spin rounded-full border-4 border-white/20 border-t-violet-400" />
+    <div className="flex flex-col items-center gap-3 text-ink/70">
+      <span className="h-10 w-10 animate-spin rounded-full border-4 border-ink/20 border-t-sky-400" />
       {label && <span className="text-sm">{label}</span>}
     </div>
   );

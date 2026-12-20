@@ -35,22 +35,22 @@ export function StatsModal({ open, onClose }: { open: boolean; onClose: () => vo
 
   return (
     <Modal open={open} onClose={onClose} title={d.myStats} wide>
-      {failed && <p className="mb-3 text-rose-300">{d.errors.UNKNOWN}</p>}
+      {failed && <p className="mb-3 text-rose-700">{d.errors.UNKNOWN}</p>}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {items.map(([label, value, icon]) => (
-          <div key={label} className="rounded-2xl bg-white/5 p-3">
+          <div key={label} className="rounded-2xl bg-ink/5 p-3">
             <div className="text-xl">{icon}</div>
             <div className="text-2xl font-black tabular-nums">{value ?? (stats ? 0 : '…')}</div>
-            <div className="text-xs text-white/60">{label}</div>
+            <div className="text-xs text-ink/60">{label}</div>
           </div>
         ))}
       </div>
 
       <h3 className="mb-2 mt-6 text-lg font-extrabold">{d.history}</h3>
-      {history && history.length === 0 && <p className="text-sm text-white/50">{d.noHistory}</p>}
+      {history && history.length === 0 && <p className="text-sm text-ink/50">{d.noHistory}</p>}
       <div className="space-y-2">
         {history?.map((g) => (
-          <div key={g.game_id} className="rounded-2xl bg-white/5">
+          <div key={g.game_id} className="rounded-2xl bg-ink/5">
             <button
               type="button"
               className="flex w-full items-center gap-3 p-3 text-start"
@@ -63,22 +63,22 @@ export function StatsModal({ open, onClose }: { open: boolean; onClose: () => vo
                   {g.mode === 'competitive' && ` · ${t(d.rank, { n: g.my_rank })}`}
                   {g.my_times_top > 0 && ` · ${t(d.timesTop, { n: g.my_times_top })}`}
                 </span>
-                <span className="block text-xs text-white/50">
+                <span className="block text-xs text-ink/50">
                   {dateFmt.format(new Date(g.ended_at))} · {g.players} {d.players} · {t(d.roundsCount, { n: g.rounds_played })}
                 </span>
               </span>
               {g.mode === 'competitive' && (
-                <span className="font-black tabular-nums">{g.my_score} <span className="text-xs font-normal text-white/50">{d.pts}</span></span>
+                <span className="font-black tabular-nums">{g.my_score} <span className="text-xs font-normal text-ink/50">{d.pts}</span></span>
               )}
-              <span className="text-white/40">{openId === g.game_id ? '▴' : '▾'}</span>
+              <span className="text-ink/40">{openId === g.game_id ? '▴' : '▾'}</span>
             </button>
             {openId === g.game_id && (
-              <div className="space-y-3 border-t border-white/10 p-3">
+              <div className="space-y-3 border-t border-ink/10 p-3">
                 {g.mode === 'competitive' && (
                   <div className="space-y-1">
                     {g.scoreboard.map((p) => (
                       <div key={p.user_id} className="flex items-center gap-2 text-sm">
-                        <span className="w-6 text-center font-bold text-white/60">{p.rank}</span>
+                        <span className="w-6 text-center font-bold text-ink/60">{p.rank}</span>
                         <Avatar avatar={p.avatar} size={24} />
                         <span className="flex-1 truncate" dir="auto">{p.name}</span>
                         <span className="font-bold tabular-nums">{p.score}</span>
@@ -89,10 +89,10 @@ export function StatsModal({ open, onClose }: { open: boolean; onClose: () => vo
                 <div className="space-y-1.5">
                   {g.rounds.map((r) => (
                     <div key={r.n} className="rounded-xl bg-black/20 p-2 text-sm">
-                      <div className="text-white/70" dir="auto">{fullQuestion(r.q, lang, r.custom)}</div>
+                      <div className="text-ink/70" dir="auto">{fullQuestion(r.q, lang, r.custom)}</div>
                       <div className="mt-1 flex flex-wrap items-center gap-1.5 font-bold" dir="auto">
-                        {r.top.length === 0 ? <span className="text-white/40">—</span> : r.top.map((p, i) => (
-                          <span key={i} className="inline-flex items-center gap-1 rounded-full bg-amber-400/15 px-2 py-0.5 text-amber-200">
+                        {r.top.length === 0 ? <span className="text-ink/40">—</span> : r.top.map((p, i) => (
+                          <span key={i} className="inline-flex items-center gap-1 rounded-full bg-amber-400/15 px-2 py-0.5 text-amber-700">
                             👑 {p.name}
                           </span>
                         ))}

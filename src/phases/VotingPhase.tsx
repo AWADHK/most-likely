@@ -39,21 +39,21 @@ export function VotingPhase({ data, roomId, me, run, isOnline }: PhaseProps) {
       <QuestionCard question={round.question} custom={round.custom} author={round.author} category={round.category} />
 
       <div className="flex items-center justify-between px-1 text-sm">
-        <span className="font-bold text-white/70">{myVote ? d.voteLocked : round.participating ? d.pickSomeone : ''}</span>
-        <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-bold tabular-nums">{t(d.votedCount, { n: votedN, total: inRound.length })}</span>
+        <span className="font-bold text-ink/70">{myVote ? d.voteLocked : round.participating ? d.pickSomeone : ''}</span>
+        <span className="rounded-full bg-ink/10 px-2.5 py-0.5 font-bold tabular-nums">{t(d.votedCount, { n: votedN, total: inRound.length })}</span>
       </div>
 
       {!round.participating ? (
-        <div className="rounded-3xl bg-white/5 p-8 text-center">
+        <div className="rounded-3xl bg-ink/5 p-8 text-center">
           <div className="mb-2 text-5xl">👀</div>
-          <p className="font-bold text-white/80">{d.spectating}</p>
+          <p className="font-bold text-ink/80">{d.spectating}</p>
         </div>
       ) : myVote ? (
-        <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-6 text-center">
+        <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="rounded-2xl border-[3px] border-ink bg-emerald-300 p-6 pop-shadow text-center">
           <div className="mx-auto mb-3 w-fit"><Avatar avatar={votedFor?.avatar ?? ''} size={80} ring /></div>
           <div className="text-xl font-black" dir="auto">✅ {t(d.youVotedFor, { name: votedFor?.name ?? '—' })}</div>
-          {round.my_predict_tie && <div className="mt-1 text-sm text-white/60">🤝 {d.predictTie}</div>}
-          {votedN < inRound.length && <div className="mt-3 text-sm text-white/60">⏳ {t(d.waitingVotes, { n: inRound.length - votedN })}</div>}
+          {round.my_predict_tie && <div className="mt-1 text-sm text-ink/60">🤝 {d.predictTie}</div>}
+          {votedN < inRound.length && <div className="mt-3 text-sm text-ink/60">⏳ {t(d.waitingVotes, { n: inRound.length - votedN })}</div>}
         </motion.div>
       ) : (
         <>
@@ -76,15 +76,15 @@ export function VotingPhase({ data, roomId, me, run, isOnline }: PhaseProps) {
                   }}
                   aria-pressed={selected}
                   aria-label={p.name}
-                  className={`relative flex flex-col items-center gap-1.5 rounded-2xl border p-3 text-center transition ${
-                    self ? 'cursor-not-allowed border-white/5 bg-white/[0.02] grayscale'
-                      : selected ? 'border-amber-300 bg-gradient-to-b from-amber-400/25 to-rose-500/20 shadow-xl shadow-amber-500/20'
-                        : 'border-white/10 bg-white/[0.05] hover:bg-white/10'
+                  className={`relative flex flex-col items-center gap-1.5 rounded-2xl border-[3px] p-3 text-center transition ${
+                    self ? 'cursor-not-allowed border-dashed border-ink/40 bg-ink/5 grayscale'
+                      : selected ? 'border-ink bg-amber-300 pop-shadow'
+                        : 'border-ink bg-paper pop-shadow-sm hover:bg-sky-100'
                   }`}
                 >
                   {selected && <span className="absolute -top-3 text-2xl">👑</span>}
                   <Avatar avatar={p.avatar} size={56} dim={!isOnline(p)} ring={selected} />
-                  <span className="w-full truncate text-sm font-bold" dir="auto">{p.name}{self && <span className="text-white/50"> ({d.you})</span>}</span>
+                  <span className="w-full truncate text-sm font-bold" dir="auto">{p.name}{self && <span className="text-ink/50"> ({d.you})</span>}</span>
                   {p.voted && <span className="absolute end-1.5 top-1.5 grid h-5 w-5 place-items-center rounded-full bg-emerald-400 text-[10px] font-black text-emerald-950">✓</span>}
                 </motion.button>
               );
@@ -92,11 +92,11 @@ export function VotingPhase({ data, roomId, me, run, isOnline }: PhaseProps) {
           </div>
 
           {competitive && (
-            <label className="flex cursor-pointer items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
-              <input type="checkbox" checked={tie} onChange={(e) => setTie(e.target.checked)} className="h-5 w-5 accent-violet-500" />
+            <label className="flex cursor-pointer items-center gap-3 rounded-2xl border-[3px] border-ink bg-paper px-4 py-3">
+              <input type="checkbox" checked={tie} onChange={(e) => setTie(e.target.checked)} className="h-5 w-5 accent-rose-500" />
               <span>
                 <span className="block font-bold">{d.predictTie}</span>
-                <span className="block text-xs text-white/55">{d.predictTieHint}</span>
+                <span className="block text-xs text-ink/55">{d.predictTieHint}</span>
               </span>
             </label>
           )}

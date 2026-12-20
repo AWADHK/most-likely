@@ -102,10 +102,10 @@ export function Room({ roomId, me, onExit }: { roomId: string; me: string; onExi
   return (
     <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-3 pb-6 sm:px-5">
       {/* header */}
-      <header className="sticky top-0 z-30 -mx-3 mb-3 flex items-center gap-2 border-b border-white/5 bg-[#0b0a1a]/80 px-3 py-2 backdrop-blur-xl sm:-mx-5 sm:px-5">
+      <header className="sticky top-0 z-30 -mx-3 mb-3 flex items-center gap-2 border-b-[3px] border-ink bg-cream px-3 py-2 sm:-mx-5 sm:px-5">
         <button
           onClick={() => { void navigator.clipboard?.writeText(room.code); toast(d.copied); }}
-          className="rounded-xl bg-white/10 px-2.5 py-1.5 font-mono text-sm font-black tracking-widest"
+          className="rounded-xl bg-ink/10 px-2.5 py-1.5 font-mono text-sm font-black tracking-widest"
           dir="ltr"
           title={d.copyCode}
         >
@@ -114,7 +114,7 @@ export function Room({ roomId, me, onExit }: { roomId: string; me: string; onExi
         <div className="min-w-0 flex-1 leading-tight">
           <div className="truncate text-sm font-extrabold">{d.phaseNames[room.phase]}</div>
           {inGame && (
-            <div className="truncate text-xs text-white/50">
+            <div className="truncate text-xs text-ink/50">
               {roundLabel} · {d.modes[room.settings.mode].name}
             </div>
           )}
@@ -129,11 +129,11 @@ export function Room({ roomId, me, onExit }: { roomId: string; me: string; onExi
             tick={room.phase === 'voting'}
           />
         )}
-        <button onClick={() => setPlayersOpen(true)} className="relative grid h-10 w-10 place-items-center rounded-full bg-white/10 hover:bg-white/20" aria-label={d.players}>
-          👥<span className="absolute -end-1 -top-1 rounded-full bg-violet-500 px-1.5 text-[10px] font-black">{players.length}</span>
+        <button onClick={() => setPlayersOpen(true)} className="relative grid h-10 w-10 place-items-center rounded-full bg-ink/10 hover:bg-ink/20" aria-label={d.players}>
+          👥<span className="absolute -end-1 -top-1 rounded-full bg-sky-500 px-1.5 text-[10px] font-black">{players.length}</span>
         </button>
         <div className="hidden sm:block"><TopControls showStats={false} /></div>
-        <button onClick={leave} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 hover:bg-rose-500/80" aria-label={d.leave} title={d.leave}>🚪</button>
+        <button onClick={leave} className="grid h-10 w-10 place-items-center rounded-full bg-ink/10 hover:bg-rose-500/80" aria-label={d.leave} title={d.leave}>🚪</button>
       </header>
 
       {/* who has voted (never for whom) */}
@@ -145,7 +145,7 @@ export function Room({ roomId, me, onExit }: { roomId: string; me: string; onExi
                 <Avatar avatar={p.avatar} size={40} dim={!isOnline(p)} />
                 <span className="absolute -bottom-1 -end-1 scale-75"><StatusDot done={p.voted} /></span>
               </div>
-              <span className="w-full truncate text-center text-[11px] text-white/70" dir="auto">{p.name}</span>
+              <span className="w-full truncate text-center text-[11px] text-ink/70" dir="auto">{p.name}</span>
             </div>
           ))}
         </div>
@@ -176,7 +176,7 @@ export function Room({ roomId, me, onExit }: { roomId: string; me: string; onExi
 
       <button
         onClick={() => setChatOpen(true)}
-        className="fixed bottom-5 end-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-cyan-400 via-violet-500 to-rose-500 text-2xl shadow-xl shadow-violet-500/30"
+        className="fixed bottom-5 end-5 z-40 grid h-14 w-14 place-items-center rounded-full border-[3px] border-ink bg-amber-300 text-2xl pop-shadow"
         aria-label={d.chat}
       >
         💬
@@ -190,13 +190,13 @@ export function Room({ roomId, me, onExit }: { roomId: string; me: string; onExi
       <Modal open={playersOpen} onClose={() => setPlayersOpen(false)} title={`${d.players} (${players.length}/${room.settings.max_players})`}>
         <div className="space-y-2">
           {players.map((p) => (
-            <div key={p.user_id} className="flex items-center gap-3 rounded-2xl bg-white/5 p-2.5">
+            <div key={p.user_id} className="flex items-center gap-3 rounded-2xl bg-ink/5 p-2.5">
               <Avatar avatar={p.avatar} size={40} dim={!isOnline(p)} />
               <div className="min-w-0 flex-1">
                 <div className="truncate font-bold" dir="auto">
-                  {p.user_id === room.owner_id && '👑 '}{p.name}{p.user_id === me && <span className="text-white/50"> ({d.you})</span>}
+                  {p.user_id === room.owner_id && '👑 '}{p.name}{p.user_id === me && <span className="text-ink/50"> ({d.you})</span>}
                 </div>
-                <div className="text-xs text-white/50">
+                <div className="text-xs text-ink/50">
                   {room.settings.mode === 'competitive' ? `${p.score} ${d.pts}` : ''}
                   {!isOnline(p) && `${room.settings.mode === 'competitive' ? ' · ' : ''}${d.offline}`}
                 </div>

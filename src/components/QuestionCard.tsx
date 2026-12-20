@@ -18,19 +18,18 @@ export function QuestionCard({ question, custom, author, category, big }: {
       animate={{ rotateX: 0, opacity: 1, y: 0 }}
       transition={{ type: 'spring', damping: 15, stiffness: 120 }}
       style={{ transformPerspective: 900 }}
-      className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-cyan-400 via-violet-500 to-rose-500 p-[2px] shadow-2xl shadow-violet-500/25"
+      className="relative overflow-hidden rounded-2xl border-[3px] border-ink bg-amber-300 pop-shadow-lg"
     >
-      <div className={`relative overflow-hidden rounded-[calc(2rem-2px)] bg-[#14112a]/95 text-center ${big ? 'px-6 py-9 sm:py-12' : 'px-5 py-5'}`}>
-        <div className="shimmer pointer-events-none absolute inset-0" aria-hidden />
-        <div className="relative">
+      <div className={`relative overflow-hidden stripes text-center ${big ? 'px-6 py-9 sm:py-12' : 'px-5 py-5'}`}>
+                <div className="relative">
           <div className="mb-3 flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
             {custom ? (
-              <span className="rounded-full bg-amber-400/20 px-3 py-1 text-amber-200">✍️ {author ? d.playerQuestion.replace('{name}', author) : d.playerQuestionAnon}</span>
+              <span className="rounded-full border-2 border-ink bg-paper px-3 py-1 text-ink">✍️ {author ? d.playerQuestion.replace('{name}', author) : d.playerQuestionAnon}</span>
             ) : category ? (
-              <span className="rounded-full bg-white/10 px-3 py-1 text-white/70">{d.cats[category]}</span>
+              <span className="rounded-full border-2 border-ink bg-paper px-3 py-1 text-ink">{d.cats[category]}</span>
             ) : null}
           </div>
-          <div className={`font-bold text-cyan-200/90 ${big ? 'text-lg sm:text-xl' : 'text-sm'}`} dir={arabic ? 'rtl' : 'ltr'}>{prefix}…</div>
+          <div className={`font-extrabold text-ink/70 ${big ? 'text-lg sm:text-xl' : 'text-sm'}`} dir={arabic ? 'rtl' : 'ltr'}>{prefix}…</div>
           <div className={`font-display leading-tight ${big ? 'mt-2 text-4xl sm:text-5xl' : 'mt-1 text-2xl sm:text-3xl'}`} dir={arabic ? 'rtl' : 'ltr'}>
             {end}{arabic ? '؟' : '?'}
           </div>

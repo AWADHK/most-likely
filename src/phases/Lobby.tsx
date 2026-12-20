@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import type { PhaseProps } from '../screens/Room';
 import { useI18n } from '../lib/i18n';
@@ -14,6 +14,7 @@ export function Lobby({ data, roomId, me, isOwner, run, isOnline }: PhaseProps) 
   const toast = useToast();
   const [kickTarget, setKickTarget] = useState<{ id: string; name: string } | null>(null);
   const [starting, setStarting] = useState(false);
+  const flushSettings = useRef<(() => Promise<void>) | null>(null);
   const { room, players } = data.state!;
   const enough = players.length >= MIN_PLAYERS;
   const link = inviteLink(room.code);
@@ -26,8 +27,8 @@ export function Lobby({ data, roomId, me, isOwner, run, isOnline }: PhaseProps) 
     <div className="grid gap-4 lg:grid-cols-[1fr_400px]">
       <div className="space-y-4">
         <Card className="relative overflow-hidden p-5 text-center">
-          <div className="pointer-events-none absolute -top-16 start-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-violet-500/30 blur-3xl" aria-hidden />
-          <div className="relative text-sm text-white/60">{d.shareCode}</div>
+          <div className="pointer-events-none absolute -top-16 start-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-sky-500/30 blur-3xl" aria-hidden />
+          <div className="relative text-sm text-ink/60">{d.shareCode}</div>
           <button
             type="button"
             onClick={() => copy(room.code)}
@@ -54,7 +55,7 @@ export function Lobby({ data, roomId, me, isOwner, run, isOnline }: PhaseProps) 
         <Card className="p-4">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-lg font-extrabold">{d.players}</h2>
-            <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-sm font-bold tabular-nums">{players.length}/{room.settings.max_players}</span>
+            <span className="rounded-full bg-ink/10 px-2.5 py-0.5 text-sm font-bold tabular-nums">{players.length}/{room.settings.max_players}</span>
           </div>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
             <AnimatePresence>
@@ -81,14 +82,19 @@ export function Lobby({ data, roomId, me, isOwner, run, isOnline }: PhaseProps) 
           {isOwner ? (
             <Button
               size="lg" className="w-full" disabled={!enough} loading={starting}
-              onClick={async () => { setStarting(true); await run(() => api.startGame(roomId)); setStarting(false); }}
+              onClick={async () => {
+                setStarting(true);
+                await flushSettings.current?.();
+                await run(() => api.startGame(roomId));
+                setStarting(false);
+              }}
             >
               {enough ? `🚀 ${d.startGame}` : t(d.needPlayers, { n: MIN_PLAYERS })}
             </Button>
           ) : (
-            <div className="rounded-2xl border border-white/10 bg-[#15122b]/90 p-4 text-center font-bold text-white/70 backdrop-blur">
+            <div className="rounded-2xl border-[3px] border-ink bg-paper p-4 text-center font-bold text-ink/70 pop-shadow">
               <span className="me-2 inline-block animate-bounce">⏳</span>{d.waitingHost}
-              {!enough && <div className="mt-1 text-sm font-normal text-white/50">{t(d.needPlayers, { n: MIN_PLAYERS })}</div>}
+              {!enough && <div className="mt-1 text-sm font-normal text-ink/50">{t(d.needPlayers, { n: MIN_PLAYERS })}</div>}
             </div>
           )}
         </div>
@@ -100,7 +106,8 @@ export function Lobby({ data, roomId, me, isOwner, run, isOnline }: PhaseProps) 
           settings={room.settings}
           editable={isOwner}
           playerCount={players.length}
-          onSave={(s) => void run(() => api.updateSettings(roomId, s))}
+          onSave={(s) => run(() => api.updateSettings(roomId, s))}
+          flushRef={flushSettings}
         />
       </Card>
 

@@ -36,14 +36,14 @@ export function Chat({ roomId, me, messages, closed, className = '' }: {
   return (
     <div className={`flex min-h-0 flex-col ${className}`}>
       <div ref={listRef} className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3">
-        {messages.length === 0 && <p className="py-6 text-center text-sm text-white/40">{d.noMessages}</p>}
+        {messages.length === 0 && <p className="py-6 text-center text-sm text-ink/40">{d.noMessages}</p>}
         {messages.map((m) => {
           const mine = m.user_id === me;
           return (
             <div key={m.id} className={`flex items-end gap-2 ${mine ? 'flex-row-reverse' : ''}`}>
               <Avatar avatar={m.avatar} size={28} />
-              <div className={`max-w-[78%] rounded-2xl px-3 py-2 text-sm ${mine ? 'bg-violet-500/35' : 'bg-white/10'}`}>
-                {!mine && <div className="text-xs font-bold text-white/60">{m.name}</div>}
+              <div className={`max-w-[78%] rounded-2xl px-3 py-2 text-sm ${mine ? 'bg-sky-500/35' : 'bg-ink/10'}`}>
+                {!mine && <div className="text-xs font-bold text-ink/60">{m.name}</div>}
                 <div className="break-words whitespace-pre-wrap" dir="auto">{m.body}</div>
               </div>
             </div>
@@ -51,7 +51,7 @@ export function Chat({ roomId, me, messages, closed, className = '' }: {
         })}
       </div>
       <form
-        className="flex gap-2 border-t border-white/10 p-2"
+        className="flex gap-2 border-t border-ink/10 p-2"
         onSubmit={(e) => { e.preventDefault(); void send(); }}
       >
         <input
@@ -60,12 +60,12 @@ export function Chat({ roomId, me, messages, closed, className = '' }: {
           disabled={closed}
           dir="auto"
           placeholder={d.chatPlaceholder}
-          className="h-11 min-w-0 flex-1 rounded-xl border border-white/10 bg-black/20 px-3 text-sm outline-none focus:border-violet-400 disabled:opacity-50"
+          className="h-11 min-w-0 flex-1 rounded-xl border-[3px] border-ink bg-paper px-3 text-sm outline-none focus:bg-sky-50 disabled:opacity-50"
         />
         <button
           type="submit"
           disabled={closed || !text.trim() || sending}
-          className="h-11 rounded-xl bg-violet-500 px-4 text-sm font-bold disabled:opacity-40"
+          className="h-11 rounded-xl bg-sky-500 px-4 text-sm font-bold disabled:opacity-40"
         >
           {d.send}
         </button>

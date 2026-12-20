@@ -26,21 +26,21 @@ export function Timer({ startedAt, endsAt, offset, size = 56, tick = true }: {
   return (
     <div className={`relative grid place-items-center ${urgent && left > 0 ? 'animate-pulse' : ''}`} style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(255,255,255,0.12)" strokeWidth={5} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(27,22,48,0.12)" strokeWidth={6} fill="none" />
         <circle
-          cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={5} strokeLinecap="round"
-          stroke={urgent ? '#fb7185' : 'url(#timerGrad)'}
+          cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={6} strokeLinecap="round"
+          stroke={urgent ? '#e11d48' : 'url(#timerGrad)'}
           strokeDasharray={c} strokeDashoffset={c * prog}
           style={{ transition: 'stroke-dashoffset 0.2s linear' }}
         />
         <defs>
           <linearGradient id="timerGrad" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0%" stopColor="#a78bfa" />
-            <stop offset="100%" stopColor="#f472b6" />
+            <stop offset="0%" stopColor="#0ea5e9" />
+            <stop offset="100%" stopColor="#10b981" />
           </linearGradient>
         </defs>
       </svg>
-      <span className={`absolute font-extrabold tabular-nums ${urgent ? 'text-rose-300' : ''}`} style={{ fontSize: size * 0.3 }}>
+      <span className={`absolute font-extrabold tabular-nums ${urgent ? 'text-rose-700' : ''}`} style={{ fontSize: size * 0.3 }}>
         {formatSeconds(left)}
       </span>
     </div>

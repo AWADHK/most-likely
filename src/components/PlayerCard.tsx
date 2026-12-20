@@ -27,27 +27,27 @@ export function PlayerCard({ player, isOwner, isMe, online, badge, onKick, selec
       onClick={onClick}
       type={onClick ? 'button' : undefined}
       className={`relative flex flex-col items-center gap-1.5 rounded-2xl border p-3 text-center transition ${
-        selected ? 'border-violet-400 bg-violet-500/20 shadow-lg shadow-violet-500/20' : 'border-white/10 bg-white/[0.05]'
-      } ${onClick ? 'cursor-pointer hover:bg-white/10' : ''} ${compact ? 'p-2' : ''}`}
+        selected ? 'border-ink bg-sky-300 pop-shadow-sm' : 'border-ink bg-paper'
+      } ${onClick ? 'cursor-pointer hover:bg-ink/10' : ''} ${compact ? 'p-2' : ''}`}
     >
       <div className="relative">
         <Avatar avatar={player.avatar} size={compact ? 40 : 56} dim={dim || online === false} ring={selected} />
         {isOwner && <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-lg" title={d.host}>👑</span>}
         {online !== undefined && (
-          <span className={`absolute bottom-0 end-0 h-3.5 w-3.5 rounded-full border-2 border-[#15122b] ${online ? 'bg-emerald-400' : 'bg-zinc-500'}`} />
+          <span className={`absolute bottom-0 end-0 h-3.5 w-3.5 rounded-full border-2 border-paper ${online ? 'bg-emerald-400' : 'bg-zinc-500'}`} />
         )}
         {badge && <span className="absolute -bottom-1 -start-2">{badge}</span>}
       </div>
       <div className={`w-full truncate font-bold ${compact ? 'text-xs' : 'text-sm'}`} dir="auto">
         {player.name}
-        {isMe && <span className="text-white/50"> ({d.you})</span>}
+        {isMe && <span className="text-ink/50"> ({d.you})</span>}
       </div>
-      {online === false && !compact && <div className="text-[11px] text-white/40">{d.offline}</div>}
+      {online === false && !compact && <div className="text-[11px] text-ink/40">{d.offline}</div>}
       {onKick && (
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); onKick(); }}
-          className="absolute end-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-black/40 text-xs text-white/70 hover:bg-rose-500 hover:text-white"
+          className="absolute end-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-black/40 text-xs text-ink/70 hover:bg-rose-500 hover:text-ink"
           aria-label={d.kick}
           title={d.kick}
         >
@@ -60,7 +60,7 @@ export function PlayerCard({ player, isOwner, isMe, online, badge, onKick, selec
 
 export function StatusDot({ done }: { done: boolean }) {
   return (
-    <span className={`grid h-6 w-6 place-items-center rounded-full text-xs font-black shadow ${done ? 'bg-emerald-400 text-emerald-950' : 'bg-white/15 text-white/50'}`}>
+    <span className={`grid h-6 w-6 place-items-center rounded-full text-xs font-black shadow ${done ? 'bg-emerald-400 text-emerald-950' : 'bg-ink/15 text-ink/50'}`}>
       {done ? '✓' : '…'}
     </span>
   );

@@ -5,7 +5,7 @@
   "scope": "./",
   "display": "fullscreen",
   "orientation": "portrait",
-  "background_color": "#0b0a1a",
-  "theme_color": "#0b0a1a",
+  "background_color": "#fff1cc",
+  "theme_color": "#fff1cc",
   "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

@@ -29,11 +29,11 @@ export function QuestionPhase({ data, roomId, isOwner, run }: PhaseProps) {
           initial={{ scale: 1.4 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.25 }}
-          className="font-display text-7xl tabular-nums text-white/90"
+          className="font-display text-7xl tabular-nums text-ink/90"
         >
           {left}
         </motion.div>
-        <p className="font-bold text-white/60">🤔 {d.thinkTime}</p>
+        <p className="font-bold text-ink/60">🤔 {d.thinkTime}</p>
       </div>
       {isOwner && (
         <Button variant="secondary" className="w-full" onClick={() => run(() => api.skip(roomId, 'question', room.round_no))}>
