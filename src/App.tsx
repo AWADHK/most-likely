@@ -21,11 +21,8 @@ export default function App() {
 function Backdrop() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
-      {/* comic dots + a few floating shapes in the corners */}
-      <div className="dots absolute inset-0" />
-      <div className="wobble absolute -top-10 -start-10 h-40 w-40 rounded-full border-[3px] border-ink bg-amber-300" />
-      <div className="wobble absolute top-1/3 -end-12 h-32 w-32 rotate-12 rounded-3xl border-[3px] border-ink bg-sky-300 [animation-delay:-3s]" />
-      <div className="wobble absolute -bottom-12 start-1/4 h-36 w-36 rounded-full border-[3px] border-ink bg-rose-300 [animation-delay:-6s]" />
+      <div className="absolute -top-40 start-[-10%] h-[26rem] w-[26rem] rounded-full bg-brand/10 blur-3xl" />
+      <div className="absolute -top-24 end-[-15%] h-[22rem] w-[22rem] rounded-full bg-sea/10 blur-3xl" />
     </div>
   );
 }
@@ -142,7 +139,7 @@ function Centered({ children }: { children: React.ReactNode }) {
 export function Spinner({ label }: { label?: string }) {
   return (
     <div className="flex flex-col items-center gap-3 text-ink/70">
-      <span className="h-10 w-10 animate-spin rounded-full border-4 border-ink/20 border-t-sky-400" />
+      <span className="h-10 w-10 animate-spin rounded-full border-4 border-line border-t-brand" />
       {label && <span className="text-sm">{label}</span>}
     </div>
   );

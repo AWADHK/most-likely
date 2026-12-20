@@ -41,8 +41,8 @@ export function SuggestBox({ roomId, isOwner, enabled }: { roomId: string; isOwn
   return (
     <div>
       <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); void add(); }}>
-        <div className="flex items-center gap-2 rounded-2xl border-[3px] border-ink bg-paper ps-3 focus-within:bg-sky-50">
-          <span className="shrink-0 text-sm font-bold text-emerald-700">{d.prefix}</span>
+        <div className="flex items-center gap-2 rounded-2xl border border-line bg-cream ps-3 focus-within:border-brand focus-within:bg-paper">
+          <span className="shrink-0 text-sm font-bold text-brand">{d.prefix}</span>
           <input
             value={text}
             onChange={(e) => setText(e.target.value.slice(0, 120))}
@@ -61,7 +61,7 @@ export function SuggestBox({ roomId, isOwner, enabled }: { roomId: string; isOwn
           <div className="mb-1.5 text-xs font-bold text-ink/60">{isOwner ? d.suggestAll : d.suggestMine}</div>
           <ul className="space-y-1.5">
             {items.map((s) => (
-              <li key={s.id} className={`flex items-center gap-2 rounded-xl bg-ink/5 px-3 py-2 text-sm ${s.used ? 'opacity-50' : ''}`}>
+              <li key={s.id} className={`flex items-center gap-2 rounded-xl bg-cream px-3 py-2 text-sm ${s.used ? 'opacity-50' : ''}`}>
                 <span className="min-w-0 flex-1" dir="auto">
                   <span className="font-bold">{s.body}</span>
                   {isOwner && !s.mine && <span className="text-ink/50"> · {t(d.suggestBy, { name: s.author })}</span>}
@@ -71,7 +71,7 @@ export function SuggestBox({ roomId, isOwner, enabled }: { roomId: string; isOwn
                 ) : (
                   <button
                     type="button"
-                    className="rounded-lg px-2 py-1 text-xs text-ink/60 hover:bg-rose-500/80 hover:text-ink"
+                    className="rounded-lg px-2 py-1 text-xs text-ink/60 hover:bg-rose-100 hover:text-rose-600"
                     onClick={() => api.deleteSuggestion(roomId, s.id).then(load).catch(() => toast(d.errors.UNKNOWN, 'error'))}
                   >
                     {d.remove}

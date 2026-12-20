@@ -3,7 +3,7 @@ import { useI18n } from '../lib/i18n';
 import { useMuted } from '../lib/sound';
 import { StatsModal } from './StatsModal';
 
-const btn = 'grid h-10 min-w-10 place-items-center rounded-full bg-ink/10 px-2.5 text-sm font-bold hover:bg-ink/20 transition';
+const btn = 'grid h-10 min-w-10 place-items-center rounded-full border border-line bg-paper px-3 text-sm font-bold shadow-soft transition hover:bg-cream';
 
 const canFullscreen = typeof document !== 'undefined' && !!document.documentElement.requestFullscreen;
 

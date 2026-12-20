@@ -24,7 +24,7 @@ export function FinalPhase({ data, roomId, me, isOwner, run }: PhaseProps) {
   const iWon = winners.some((w) => w.user_id === me);
   const podium = ranked.slice(0, 3);
   const order = [podium[1], podium[0], podium[2]].filter(Boolean);
-  const heights = ['h-24', 'h-32', 'h-16'];
+  const heights = ['h-20', 'h-28', 'h-14'];
 
   // the game's verdicts come from my history (saved when the game ended)
   const [verdicts, setVerdicts] = useState<{ q: string; names: string[] }[] | null>(null);
@@ -42,65 +42,74 @@ export function FinalPhase({ data, roomId, me, isOwner, run }: PhaseProps) {
 
   useEffect(() => { play(iWon ? 'win' : 'phase'); }, [iWon]);
 
+  const podiumColor = ['bg-sun', 'bg-slate-300', 'bg-orange-300'];
+
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <div className="space-y-4">
       {(winners.length > 0 || crowns.length > 0) && <Confetti />}
-      <div className="text-center">
-        <div className="font-display text-4xl text-gradient">{d.gameOver}</div>
+
+      {/* header card */}
+      <div className="relative overflow-hidden rounded-[32px] bg-ink px-5 pb-6 pt-6 text-center text-white shadow-lift">
+        <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-64 w-64 rounded-full bg-brand/40 blur-3xl" aria-hidden />
+        <div className="relative">
+          <div className="text-4xl">🏁</div>
+          <div className="mt-1 font-display text-3xl">{d.gameOver}</div>
+          {competitive && (
+            <div className="mt-3">
+              <div className="text-xs font-bold text-sun">{winners.length > 1 ? d.champions : d.champion}</div>
+              <div className={`font-extrabold ${winners.length > 1 ? 'text-xl' : 'text-2xl'}`} dir="auto">{winners.map((w) => w.name).join(' · ') || '—'}</div>
+            </div>
+          )}
+
+          {competitive && (
+            <div className="mt-5 flex items-end justify-center gap-2.5">
+              {order.map((p) => {
+                const place = ranked.indexOf(p);
+                const slot = place === 0 ? 1 : place === 1 ? 0 : 2;
+                return (
+                  <motion.div
+                    key={p.user_id}
+                    initial={{ y: 60, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ delay: 0.3 + (2 - slot) * 0.25, type: 'spring', damping: 14 }}
+                    className="flex w-24 flex-col items-center gap-1.5"
+                  >
+                    <Avatar avatar={p.avatar} size={place === 0 ? 68 : 52} ring={place === 0} />
+                    <div className="w-full truncate text-center text-sm font-bold" dir="auto">{p.name}</div>
+                    <div className={`w-full rounded-t-2xl ${podiumColor[p.rank - 1] ?? 'bg-white/20'} ${heights[slot]} flex flex-col items-center justify-start pt-2 text-ink`}>
+                      <span className="text-2xl font-black">{p.rank}</span>
+                      <span className="text-xs font-bold opacity-70">{p.score} {d.pts}</span>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
 
-      {competitive ? (
-        <>
-          <div className="text-center">
-            <div className="text-sm font-bold uppercase tracking-widest text-ink/50">{winners.length > 1 ? d.champions : d.champion}</div>
-            <h2 className={`font-display ${winners.length > 1 ? 'text-2xl' : 'text-4xl'}`} dir="auto">{winners.map((w) => w.name).join(' · ') || '—'}</h2>
-          </div>
-          <div className="flex items-end justify-center gap-3 pt-2">
-            {order.map((p) => {
-              const place = ranked.indexOf(p);
-              const slot = place === 0 ? 1 : place === 1 ? 0 : 2;
-              return (
-                <motion.div
-                  key={p.user_id}
-                  initial={{ y: 60, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.3 + (2 - slot) * 0.25, type: 'spring', damping: 14 }}
-                  className="flex w-24 flex-col items-center gap-1.5"
-                >
-                  <span className="text-3xl">{['🥇', '🥈', '🥉'][p.rank - 1] ?? ''}</span>
-                  <Avatar avatar={p.avatar} size={place === 0 ? 72 : 56} ring={place === 0} />
-                  <div className="w-full truncate text-center text-sm font-bold" dir="auto">{p.name}</div>
-                  <div className={`w-full rounded-t-xl border-[3px] border-b-0 border-ink bg-sky-300 ${heights[slot]} grid place-items-center text-xl font-black`}>
-                    {p.score}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-          {ranked.length > 3 && (
-            <Card className="space-y-1.5 p-3">
-              {ranked.slice(3).map((p) => (
-                <div key={p.user_id} className="flex items-center gap-3 rounded-xl px-2 py-1.5">
-                  <span className="w-6 text-center font-bold text-ink/50">{p.rank}</span>
-                  <Avatar avatar={p.avatar} size={30} />
-                  <span className="flex-1 truncate font-bold" dir="auto">{p.name}</span>
-                  <span className="font-black tabular-nums">{p.score}</span>
-                </div>
-              ))}
-            </Card>
-          )}
-        </>
-      ) : null}
+      {competitive && ranked.length > 3 && (
+        <Card className="space-y-1 p-2">
+          {ranked.slice(3).map((p) => (
+            <div key={p.user_id} className="flex items-center gap-3 rounded-2xl px-2.5 py-2">
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-cream text-xs font-black text-ink/50">{p.rank}</span>
+              <Avatar avatar={p.avatar} size={32} />
+              <span className="flex-1 truncate font-bold" dir="auto">{p.name}</span>
+              <span className="font-black tabular-nums">{p.score}</span>
+            </div>
+          ))}
+        </Card>
+      )}
 
       {crowns.length > 0 && (
         <Card className="p-4">
-          <h3 className="mb-3 text-center text-lg font-extrabold">👑 {d.mostVotedOverall}</h3>
+          <h3 className="mb-4 text-center text-base font-extrabold">👑 {d.mostVotedOverall}</h3>
           <div className="flex flex-wrap justify-center gap-4">
             {crowns.map((c, i) => (
               <motion.div key={c.name + i} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2 + i * 0.15, type: 'spring' }} className="flex w-24 flex-col items-center gap-1">
                 <Avatar avatar={c.avatar} size={i === 0 ? 72 : 56} ring={i === 0} />
                 <div className="w-full truncate text-center font-bold" dir="auto">{c.name}</div>
-                <div className="text-xs text-amber-700">{t(d.timesTop, { n: c.n })}</div>
+                <div className="rounded-full bg-sun/20 px-2 py-0.5 text-[11px] font-bold text-amber-700">{t(d.timesTop, { n: c.n })}</div>
               </motion.div>
             ))}
           </div>
@@ -109,12 +118,15 @@ export function FinalPhase({ data, roomId, me, isOwner, run }: PhaseProps) {
 
       {verdicts && verdicts.length > 0 && (
         <Card className="p-4">
-          <h3 className="mb-3 text-lg font-extrabold">📜 {d.titles}</h3>
+          <h3 className="mb-3 text-base font-extrabold">📜 {d.titles}</h3>
           <ol className="space-y-2">
             {verdicts.map((v, i) => (
-              <li key={i} className="rounded-xl bg-ink/5 p-2.5 text-sm">
-                <div className="text-ink/60" dir="auto">{v.q}</div>
-                <div className="mt-1 font-bold text-amber-700" dir="auto">{v.names.length ? `👑 ${v.names.join(' · ')}` : '—'}</div>
+              <li key={i} className="flex gap-3 rounded-2xl bg-cream p-3 text-sm">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-paper text-[11px] font-black text-ink/50">{i + 1}</span>
+                <div className="min-w-0">
+                  <div className="text-ink/60" dir="auto">{v.q}</div>
+                  <div className="mt-1 font-bold text-brand" dir="auto">{v.names.length ? `👑 ${v.names.join(' · ')}` : '—'}</div>
+                </div>
               </li>
             ))}
           </ol>
@@ -123,7 +135,7 @@ export function FinalPhase({ data, roomId, me, isOwner, run }: PhaseProps) {
 
       {results && (
         <div className="text-center">
-          <button type="button" onClick={() => setShowLast((x) => !x)} className="text-sm font-bold text-ink/60 hover:text-ink">
+          <button type="button" onClick={() => setShowLast((x) => !x)} className="rounded-full bg-paper px-4 py-2 text-sm font-bold text-ink/60 shadow-soft hover:text-ink">
             {showLast ? '▴' : '▾'} {d.phaseNames.results} · {t(d.roundNoLimit, { n: results.round_no })}
           </button>
           {showLast && <div className="mt-3 text-start"><ResultsView results={results} players={state!.players} me={me} competitive={competitive} fresh={false} /></div>}
@@ -132,16 +144,20 @@ export function FinalPhase({ data, roomId, me, isOwner, run }: PhaseProps) {
 
       <ReactionBar roomId={roomId} onLocal={data.addLocalReaction} />
 
-      {isOwner ? (
-        <div className="grid gap-2 sm:grid-cols-2">
-          <Button size="lg" loading={busy} onClick={async () => { setBusy(true); await run(() => api.startGame(roomId)); setBusy(false); }}>
-            🔁 {d.rematch}
-          </Button>
-          <Button size="lg" variant="secondary" onClick={() => run(() => api.backToLobby(roomId))}>🏠 {d.backToLobby}</Button>
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-paper/95 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md">
+        <div className="mx-auto max-w-xl">
+          {isOwner ? (
+            <div className="flex gap-2">
+              <Button size="lg" variant="secondary" className="flex-1" onClick={() => run(() => api.backToLobby(roomId))}>🏠 {d.backToLobby}</Button>
+              <Button size="lg" className="flex-1" loading={busy} onClick={async () => { setBusy(true); await run(() => api.startGame(roomId)); setBusy(false); }}>
+                🔁 {d.rematch}
+              </Button>
+            </div>
+          ) : (
+            <div className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-cream font-bold text-ink/60">⏳ {d.waitingHostNext}</div>
+          )}
         </div>
-      ) : (
-        <div className="rounded-2xl bg-ink/5 p-4 text-center font-bold text-ink/70">⏳ {d.waitingHostNext}</div>
-      )}
+      </div>
     </div>
   );
 }

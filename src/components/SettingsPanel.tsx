@@ -9,16 +9,16 @@ function Segmented<T extends string | number>({ value, options, onChange, disabl
 }) {
   return (
     <div>
-      <div className="mb-1.5 text-sm text-ink/70">{label}</div>
-      <div className="flex rounded-2xl bg-black/25 p-1">
+      <div className="mb-2 text-xs font-bold text-ink/50">{label}</div>
+      <div className="flex rounded-2xl bg-cream p-1">
         {options.map((o) => (
           <button
             key={String(o.v)}
             type="button"
             disabled={disabled}
             onClick={() => { play('click'); onChange(o.v); }}
-            className={`h-9 flex-1 rounded-xl text-sm font-extrabold transition disabled:cursor-default ${
-              value === o.v ? 'bg-ink text-paper' : 'text-ink/60 hover:text-ink'
+            className={`h-10 flex-1 rounded-xl text-sm font-bold transition disabled:cursor-default ${
+              value === o.v ? 'bg-paper text-ink shadow-soft' : 'text-ink/50 hover:text-ink'
             }`}
           >
             {o.label}
@@ -33,7 +33,7 @@ function Toggle({ label, hint, value, onChange, disabled }: {
   label: string; hint: string; value: boolean; onChange: (v: boolean) => void; disabled?: boolean;
 }) {
   return (
-    <label className={`flex items-center justify-between gap-3 rounded-2xl bg-ink/5 px-3 py-2.5 ${disabled ? '' : 'cursor-pointer'}`}>
+    <label className={`flex items-center justify-between gap-3 rounded-2xl bg-cream px-4 py-3 ${disabled ? '' : 'cursor-pointer'}`}>
       <span className="min-w-0">
         <span className="block text-sm font-bold">{label}</span>
         <span className="block text-xs text-ink/50">{hint}</span>
@@ -45,9 +45,9 @@ function Toggle({ label, hint, value, onChange, disabled }: {
         aria-label={label}
         disabled={disabled}
         onClick={() => { play('click'); onChange(!value); }}
-        className={`relative h-7 w-12 shrink-0 rounded-full transition disabled:cursor-default border-2 border-ink ${value ? 'bg-emerald-400' : 'bg-ink/15'}`}
+        className={`relative h-7 w-12 shrink-0 rounded-full transition disabled:cursor-default ${value ? 'bg-brand' : 'bg-line'}`}
       >
-        <span className={`absolute top-0.5 h-5 w-5 rounded-full border-2 border-ink bg-paper transition-all ${value ? 'start-6' : 'start-1'}`} />
+        <span className={`absolute top-1 h-5 w-5 rounded-full bg-paper shadow transition-all ${value ? 'start-6' : 'start-1'}`} />
       </button>
     </label>
   );
@@ -112,13 +112,13 @@ export function SettingsPanel({ settings, editable, playerCount, onSave, flushRe
             type="button"
             disabled={!editable}
             onClick={() => update({ mode: m })}
-            className={`rounded-2xl border p-3 text-center transition disabled:cursor-default ${
-              s.mode === m ? 'border-ink bg-sky-300 pop-shadow-sm' : 'border-ink/30 bg-paper hover:bg-sky-50'
+            className={`rounded-3xl border-2 p-3.5 text-center transition disabled:cursor-default ${
+              s.mode === m ? 'border-brand bg-brand-soft' : 'border-line bg-paper hover:border-ink/20'
             }`}
           >
             <div className="text-3xl">{MODE_ICONS[m]}</div>
             <div className="font-extrabold">{d.modes[m].name}</div>
-            <div className="mt-0.5 text-[11px] leading-tight text-ink/55">{d.modes[m].desc}</div>
+            <div className="mt-1 text-[11px] leading-snug text-ink/50">{d.modes[m].desc}</div>
           </button>
         ))}
       </div>
@@ -139,13 +139,13 @@ export function SettingsPanel({ settings, editable, playerCount, onSave, flushRe
 
       <div>
         <div className="mb-1.5 flex justify-between text-sm">
-          <span className="text-ink/70">{d.maxPlayers}</span>
+          <span className="text-xs font-bold text-ink/50">{d.maxPlayers}</span>
           <span className="font-bold tabular-nums">{s.max_players}</span>
         </div>
         <input
           type="range" min={Math.max(3, playerCount)} max={20} step={1} value={s.max_players} disabled={!editable}
           onChange={(e) => update({ max_players: Number(e.target.value) })}
-          className="w-full accent-rose-500 disabled:opacity-60"
+          className="w-full accent-[#ff5a36] disabled:opacity-60"
           aria-label={d.maxPlayers}
         />
       </div>
@@ -156,7 +156,7 @@ export function SettingsPanel({ settings, editable, playerCount, onSave, flushRe
       </div>
 
       <div>
-        <div className="mb-2 text-sm text-ink/70">{d.categories}</div>
+        <div className="mb-2 text-xs font-bold text-ink/50">{d.categories}</div>
         <div className="flex flex-wrap gap-2">
           <Chip active={allCats} disabled={!editable} onClick={() => update({ categories: [...CATEGORIES] })}>🎲 {d.allCategories}</Chip>
           {CATEGORIES.map((c) => {

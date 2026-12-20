@@ -42,7 +42,7 @@ export function Chat({ roomId, me, messages, closed, className = '' }: {
           return (
             <div key={m.id} className={`flex items-end gap-2 ${mine ? 'flex-row-reverse' : ''}`}>
               <Avatar avatar={m.avatar} size={28} />
-              <div className={`max-w-[78%] rounded-2xl px-3 py-2 text-sm ${mine ? 'bg-sky-500/35' : 'bg-ink/10'}`}>
+              <div className={`max-w-[78%] rounded-2xl px-3 py-2 text-sm ${mine ? 'bg-brand text-white' : 'bg-cream'}`}>
                 {!mine && <div className="text-xs font-bold text-ink/60">{m.name}</div>}
                 <div className="break-words whitespace-pre-wrap" dir="auto">{m.body}</div>
               </div>
@@ -60,12 +60,12 @@ export function Chat({ roomId, me, messages, closed, className = '' }: {
           disabled={closed}
           dir="auto"
           placeholder={d.chatPlaceholder}
-          className="h-11 min-w-0 flex-1 rounded-xl border-[3px] border-ink bg-paper px-3 text-sm outline-none focus:bg-sky-50 disabled:opacity-50"
+          className="h-11 min-w-0 flex-1 rounded-xl border border-line bg-cream px-3 text-sm outline-none focus:border-brand focus:bg-paper disabled:opacity-50"
         />
         <button
           type="submit"
           disabled={closed || !text.trim() || sending}
-          className="h-11 rounded-xl bg-sky-500 px-4 text-sm font-bold disabled:opacity-40"
+          className="h-11 rounded-xl bg-brand px-4 text-sm font-bold text-white disabled:opacity-40"
         >
           {d.send}
         </button>

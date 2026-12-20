@@ -60,7 +60,7 @@ export function PlayerCard({ player, isOwner, isMe, online, badge, onKick, selec
 
 export function StatusDot({ done }: { done: boolean }) {
   return (
-    <span className={`grid h-6 w-6 place-items-center rounded-full text-xs font-black shadow ${done ? 'bg-emerald-400 text-emerald-950' : 'bg-ink/15 text-ink/50'}`}>
+    <span className={`grid h-5 w-5 place-items-center rounded-full text-[10px] font-black ring-2 ring-cream ${done ? 'bg-mint text-white' : 'bg-line text-ink/40'}`}>
       {done ? '✓' : '…'}
     </span>
   );

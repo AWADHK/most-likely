@@ -20,7 +20,7 @@ export function FloatingReactions({ items }: { items: FloatingReaction[] }) {
 export function ReactionBar({ roomId, onLocal }: { roomId: string; onLocal: (emoji: string) => void }) {
   const last = useRef(0);
   return (
-    <div className="no-scrollbar flex justify-center gap-1 overflow-x-auto rounded-full border-[3px] border-ink bg-paper p-1.5 pop-shadow-sm">
+    <div className="no-scrollbar flex justify-center gap-1 overflow-x-auto rounded-full bg-paper p-1.5 shadow-soft">
       {REACTIONS.map((e) => (
         <button
           key={e}
@@ -32,7 +32,7 @@ export function ReactionBar({ roomId, onLocal }: { roomId: string; onLocal: (emo
             onLocal(e);
             api.react(roomId, e).catch(() => {});
           }}
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-2xl transition hover:scale-125 hover:bg-ink/10 active:scale-90"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-2xl transition hover:scale-125 hover:bg-cream active:scale-90"
           aria-label={e}
         >
           {e}

@@ -38,7 +38,7 @@ export function StatsModal({ open, onClose }: { open: boolean; onClose: () => vo
       {failed && <p className="mb-3 text-rose-700">{d.errors.UNKNOWN}</p>}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {items.map(([label, value, icon]) => (
-          <div key={label} className="rounded-2xl bg-ink/5 p-3">
+          <div key={label} className="rounded-2xl bg-cream p-3">
             <div className="text-xl">{icon}</div>
             <div className="text-2xl font-black tabular-nums">{value ?? (stats ? 0 : '…')}</div>
             <div className="text-xs text-ink/60">{label}</div>
@@ -50,7 +50,7 @@ export function StatsModal({ open, onClose }: { open: boolean; onClose: () => vo
       {history && history.length === 0 && <p className="text-sm text-ink/50">{d.noHistory}</p>}
       <div className="space-y-2">
         {history?.map((g) => (
-          <div key={g.game_id} className="rounded-2xl bg-ink/5">
+          <div key={g.game_id} className="rounded-2xl bg-cream">
             <button
               type="button"
               className="flex w-full items-center gap-3 p-3 text-start"
@@ -88,7 +88,7 @@ export function StatsModal({ open, onClose }: { open: boolean; onClose: () => vo
                 )}
                 <div className="space-y-1.5">
                   {g.rounds.map((r) => (
-                    <div key={r.n} className="rounded-xl bg-black/20 p-2 text-sm">
+                    <div key={r.n} className="rounded-xl bg-paper p-2 text-sm">
                       <div className="text-ink/70" dir="auto">{fullQuestion(r.q, lang, r.custom)}</div>
                       <div className="mt-1 flex flex-wrap items-center gap-1.5 font-bold" dir="auto">
                         {r.top.length === 0 ? <span className="text-ink/40">—</span> : r.top.map((p, i) => (

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import type { PhaseProps } from '../screens/Room';
 import { useI18n } from '../lib/i18n';
 import { api } from '../lib/api';
@@ -35,29 +35,34 @@ export function VotingPhase({ data, roomId, me, run, isOnline }: PhaseProps) {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
+    <div className="space-y-4">
       <QuestionCard question={round.question} custom={round.custom} author={round.author} category={round.category} />
 
       <div className="flex items-center justify-between px-1 text-sm">
-        <span className="font-bold text-ink/70">{myVote ? d.voteLocked : round.participating ? d.pickSomeone : ''}</span>
-        <span className="rounded-full bg-ink/10 px-2.5 py-0.5 font-bold tabular-nums">{t(d.votedCount, { n: votedN, total: inRound.length })}</span>
+        <span className="font-bold text-ink/60">{myVote ? d.voteLocked : round.participating ? d.pickSomeone : ''}</span>
+        <span className="rounded-full bg-paper px-3 py-1 font-bold tabular-nums shadow-soft">{t(d.votedCount, { n: votedN, total: inRound.length })}</span>
       </div>
 
       {!round.participating ? (
-        <div className="rounded-3xl bg-ink/5 p-8 text-center">
+        <div className="rounded-3xl bg-paper p-8 text-center shadow-soft">
           <div className="mb-2 text-5xl">👀</div>
-          <p className="font-bold text-ink/80">{d.spectating}</p>
+          <p className="font-bold text-ink/70">{d.spectating}</p>
         </div>
       ) : myVote ? (
-        <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="rounded-2xl border-[3px] border-ink bg-emerald-300 p-6 pop-shadow text-center">
-          <div className="mx-auto mb-3 w-fit"><Avatar avatar={votedFor?.avatar ?? ''} size={80} ring /></div>
-          <div className="text-xl font-black" dir="auto">✅ {t(d.youVotedFor, { name: votedFor?.name ?? '—' })}</div>
-          {round.my_predict_tie && <div className="mt-1 text-sm text-ink/60">🤝 {d.predictTie}</div>}
-          {votedN < inRound.length && <div className="mt-3 text-sm text-ink/60">⏳ {t(d.waitingVotes, { n: inRound.length - votedN })}</div>}
+        <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', damping: 16 }} className="overflow-hidden rounded-3xl bg-paper text-center shadow-soft">
+          <div className="bg-mint/10 px-6 pb-5 pt-6">
+            <div className="mx-auto mb-3 w-fit"><Avatar avatar={votedFor?.avatar ?? ''} size={84} ring /></div>
+            <div className="text-xl font-extrabold" dir="auto">{t(d.youVotedFor, { name: votedFor?.name ?? '—' })}</div>
+            {round.my_predict_tie && <div className="mt-1 text-sm font-semibold text-ink/55">🤝 {d.predictTie}</div>}
+          </div>
+          <div className="flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-mint">
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-mint text-[10px] text-white">✓</span>
+            {votedN < inRound.length ? t(d.waitingVotes, { n: inRound.length - votedN }) : d.voteLocked}
+          </div>
         </motion.div>
       ) : (
         <>
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {candidates.map((p, i) => {
               const self = p.user_id === me;
               const selected = pick === p.user_id;
@@ -65,10 +70,10 @@ export function VotingPhase({ data, roomId, me, run, isOnline }: PhaseProps) {
                 <motion.button
                   key={p.user_id}
                   type="button"
-                  initial={{ opacity: 0, y: 14, scale: 0.9 }}
-                  animate={{ opacity: self ? 0.4 : 1, y: 0, scale: selected ? 1.04 : 1 }}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: self ? 0.45 : 1, y: 0, scale: selected ? 1.02 : 1 }}
                   transition={{ delay: i * 0.03 }}
-                  whileTap={self ? undefined : { scale: 0.93 }}
+                  whileTap={self ? undefined : { scale: 0.95 }}
                   onClick={() => {
                     if (self) { toast(d.cantVoteSelf); return; }
                     play('click');
@@ -76,35 +81,46 @@ export function VotingPhase({ data, roomId, me, run, isOnline }: PhaseProps) {
                   }}
                   aria-pressed={selected}
                   aria-label={p.name}
-                  className={`relative flex flex-col items-center gap-1.5 rounded-2xl border-[3px] p-3 text-center transition ${
-                    self ? 'cursor-not-allowed border-dashed border-ink/40 bg-ink/5 grayscale'
-                      : selected ? 'border-ink bg-amber-300 pop-shadow'
-                        : 'border-ink bg-paper pop-shadow-sm hover:bg-sky-100'
+                  className={`relative flex flex-col items-center gap-2 rounded-3xl border-2 px-3 pb-4 pt-5 text-center transition-colors ${
+                    self ? 'cursor-not-allowed border-dashed border-line bg-transparent'
+                      : selected ? 'border-brand bg-brand-soft shadow-lift'
+                        : 'border-transparent bg-paper shadow-soft hover:border-line'
                   }`}
                 >
-                  {selected && <span className="absolute -top-3 text-2xl">👑</span>}
-                  <Avatar avatar={p.avatar} size={56} dim={!isOnline(p)} ring={selected} />
-                  <span className="w-full truncate text-sm font-bold" dir="auto">{p.name}{self && <span className="text-ink/50"> ({d.you})</span>}</span>
-                  {p.voted && <span className="absolute end-1.5 top-1.5 grid h-5 w-5 place-items-center rounded-full bg-emerald-400 text-[10px] font-black text-emerald-950">✓</span>}
+                  <AnimatePresence>
+                    {selected && (
+                      <motion.span
+                        initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
+                        className="absolute end-3 top-3 grid h-7 w-7 place-items-center rounded-full bg-brand text-sm font-black text-white"
+                      >
+                        ✓
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                  <Avatar avatar={p.avatar} size={64} dim={!isOnline(p)} ring={selected} />
+                  <span className="w-full truncate font-bold" dir="auto">{p.name}</span>
+                  {self && <span className="-mt-1.5 text-xs font-semibold text-ink/40">({d.you})</span>}
                 </motion.button>
               );
             })}
           </div>
 
           {competitive && (
-            <label className="flex cursor-pointer items-center gap-3 rounded-2xl border-[3px] border-ink bg-paper px-4 py-3">
-              <input type="checkbox" checked={tie} onChange={(e) => setTie(e.target.checked)} className="h-5 w-5 accent-rose-500" />
-              <span>
+            <label className={`flex cursor-pointer items-center gap-3 rounded-3xl border-2 px-4 py-3.5 transition ${tie ? 'border-sun bg-sun/10' : 'border-transparent bg-paper shadow-soft'}`}>
+              <span className="min-w-0 flex-1">
                 <span className="block font-bold">{d.predictTie}</span>
-                <span className="block text-xs text-ink/55">{d.predictTieHint}</span>
+                <span className="block text-xs text-ink/50">{d.predictTieHint}</span>
               </span>
+              <input type="checkbox" checked={tie} onChange={(e) => setTie(e.target.checked)} className="h-6 w-6 accent-amber-500" />
             </label>
           )}
 
-          <div className="sticky bottom-3 z-20">
-            <Button size="lg" className="w-full" disabled={!pick} loading={sending} onClick={submit}>
-              🗳️ {d.confirmVote}
-            </Button>
+          <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-paper/95 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md">
+            <div className="mx-auto max-w-xl">
+              <Button size="lg" className="w-full" disabled={!pick} loading={sending} onClick={submit}>
+                🗳️ {pick ? `${d.confirmVote} · ${players.find((p) => p.user_id === pick)?.name ?? ''}` : d.confirmVote}
+              </Button>
+            </div>
           </div>
         </>
       )}

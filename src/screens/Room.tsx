@@ -4,7 +4,7 @@ import { useRoom, type RoomData } from '../hooks/useRoom';
 import { useI18n } from '../lib/i18n';
 import { api, GameError } from '../lib/api';
 import { play } from '../lib/sound';
-import { Timer } from '../components/Timer';
+import { TimerBar, TimerPill } from '../components/Timer';
 import { Avatar } from '../components/Avatar';
 import { Chat } from '../components/Chat';
 import { TopControls } from '../components/TopControls';
@@ -100,65 +100,64 @@ export function Room({ roomId, me, onExit }: { roomId: string; me: string; onExi
   });
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-3 pb-6 sm:px-5">
-      {/* header */}
-      <header className="sticky top-0 z-30 -mx-3 mb-3 flex items-center gap-2 border-b-[3px] border-ink bg-cream px-3 py-2 sm:-mx-5 sm:px-5">
-        <button
-          onClick={() => { void navigator.clipboard?.writeText(room.code); toast(d.copied); }}
-          className="rounded-xl bg-ink/10 px-2.5 py-1.5 font-mono text-sm font-black tracking-widest"
-          dir="ltr"
-          title={d.copyCode}
-        >
-          {room.code}
-        </button>
-        <div className="min-w-0 flex-1 leading-tight">
-          <div className="truncate text-sm font-extrabold">{d.phaseNames[room.phase]}</div>
-          {inGame && (
+    <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
+      {/* app bar */}
+      <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur-md">
+        <div className="flex items-center gap-2 px-3 py-2.5">
+          <button onClick={leave} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cream text-ink/70 hover:bg-line" aria-label={d.leave} title={d.leave}>
+            <span className="rtl:rotate-180">←</span>
+          </button>
+          <div className="min-w-0 flex-1 leading-tight">
+            <div className="truncate text-[15px] font-extrabold">{d.phaseNames[room.phase]}</div>
             <div className="truncate text-xs text-ink/50">
-              {roundLabel} · {d.modes[room.settings.mode].name}
+              {inGame ? `${roundLabel} · ${d.modes[room.settings.mode].name}` : (
+                <button onClick={() => { void navigator.clipboard?.writeText(room.code); toast(d.copied); }} className="font-mono font-bold tracking-widest" dir="ltr">#{room.code}</button>
+              )}
             </div>
-          )}
+          </div>
+          {TIMED.includes(room.phase) && <TimerPill endsAt={room.phase_ends_at} offset={offset} />}
+          <button onClick={() => setChatOpen(true)} className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cream hover:bg-line" aria-label={d.chat}>
+            💬
+            {unread > 0 && <span className="absolute -end-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1 text-[10px] font-black text-white ring-2 ring-paper">{unread}</span>}
+          </button>
+          <button onClick={() => setPlayersOpen(true)} className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cream hover:bg-line" aria-label={d.players}>
+            👥<span className="absolute -end-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-[10px] font-black text-white ring-2 ring-paper">{players.length}</span>
+          </button>
         </div>
         {TIMED.includes(room.phase) && (
-          <Timer
+          <TimerBar
             key={`${room.phase}-${room.round_no}`}
             startedAt={room.phase_started_at}
             endsAt={room.phase_ends_at}
             offset={offset}
-            size={48}
             tick={room.phase === 'voting'}
           />
         )}
-        <button onClick={() => setPlayersOpen(true)} className="relative grid h-10 w-10 place-items-center rounded-full bg-ink/10 hover:bg-ink/20" aria-label={d.players}>
-          👥<span className="absolute -end-1 -top-1 rounded-full bg-sky-500 px-1.5 text-[10px] font-black">{players.length}</span>
-        </button>
-        <div className="hidden sm:block"><TopControls showStats={false} /></div>
-        <button onClick={leave} className="grid h-10 w-10 place-items-center rounded-full bg-ink/10 hover:bg-rose-500/80" aria-label={d.leave} title={d.leave}>🚪</button>
       </header>
 
-      {/* who has voted (never for whom) */}
-      {voting && (
-        <div className="no-scrollbar -mx-3 mb-3 flex gap-3 overflow-x-auto px-3 pb-1">
-          {players.filter((p) => p.in_round).map((p) => (
-            <div key={p.user_id} className="flex w-14 shrink-0 flex-col items-center gap-1">
-              <div className="relative">
-                <Avatar avatar={p.avatar} size={40} dim={!isOnline(p)} />
-                <span className="absolute -bottom-1 -end-1 scale-75"><StatusDot done={p.voted} /></span>
+      <main className="flex-1 px-4 pb-32 pt-4">
+        {/* who has voted (never for whom) */}
+        {voting && (
+          <div className="no-scrollbar -mx-4 mb-4 flex gap-2.5 overflow-x-auto px-4 pb-1">
+            {players.filter((p) => p.in_round).map((p) => (
+              <div key={p.user_id} className="flex w-14 shrink-0 flex-col items-center gap-1">
+                <div className="relative">
+                  <Avatar avatar={p.avatar} size={42} dim={!isOnline(p)} />
+                  <span className="absolute -bottom-1 -end-1"><StatusDot done={p.voted} /></span>
+                </div>
+                <span className="w-full truncate text-center text-[11px] font-medium text-ink/60" dir="auto">{p.name}</span>
               </div>
-              <span className="w-full truncate text-center text-[11px] text-ink/70" dir="auto">{p.name}</span>
-            </div>
-          ))}
-        </div>
-      )}
+            ))}
+          </div>
+        )}
 
-      <main className="flex-1 pb-20">
         <AnimatePresence mode="wait">
           <motion.div
             key={`${room.phase}-${room.round_no}`}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.25 }}
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -24 }}
+            transition={{ duration: 0.22 }}
           >
             {room.phase === 'lobby' && <Lobby {...props} />}
             {room.phase === 'question' && <QuestionPhase {...props} />}
@@ -167,34 +166,29 @@ export function Room({ roomId, me, onExit }: { roomId: string; me: string; onExi
             {room.phase === 'final' && <FinalPhase {...props} />}
           </motion.div>
         </AnimatePresence>
+
+        <div className="mt-8 flex justify-center"><TopControls showStats={false} /></div>
       </main>
 
-      {/* sound + language on phones */}
-      <div className="mt-6 flex justify-center sm:hidden"><TopControls showStats={false} /></div>
-
       <FloatingReactions items={data.floating} />
-
-      <button
-        onClick={() => setChatOpen(true)}
-        className="fixed bottom-5 end-5 z-40 grid h-14 w-14 place-items-center rounded-full border-[3px] border-ink bg-amber-300 text-2xl pop-shadow"
-        aria-label={d.chat}
-      >
-        💬
-        {unread > 0 && <span className="absolute -end-1 -top-1 min-w-6 rounded-full bg-amber-400 px-1.5 text-xs font-black text-black">{unread}</span>}
-      </button>
 
       <Modal open={chatOpen} onClose={() => setChatOpen(false)} title={d.chat}>
         <Chat roomId={roomId} me={me} messages={data.chat} className="h-[60vh]" />
       </Modal>
 
-      <Modal open={playersOpen} onClose={() => setPlayersOpen(false)} title={`${d.players} (${players.length}/${room.settings.max_players})`}>
+      <Modal open={playersOpen} onClose={() => setPlayersOpen(false)} title={`${d.players} · ${players.length}/${room.settings.max_players}`}>
         <div className="space-y-2">
           {players.map((p) => (
-            <div key={p.user_id} className="flex items-center gap-3 rounded-2xl bg-ink/5 p-2.5">
-              <Avatar avatar={p.avatar} size={40} dim={!isOnline(p)} />
+            <div key={p.user_id} className="flex items-center gap-3 rounded-2xl bg-cream p-2.5">
+              <div className="relative">
+                <Avatar avatar={p.avatar} size={42} dim={!isOnline(p)} />
+                <span className={`absolute bottom-0 end-0 h-3 w-3 rounded-full ring-2 ring-cream ${isOnline(p) ? 'bg-mint' : 'bg-ink/25'}`} />
+              </div>
               <div className="min-w-0 flex-1">
-                <div className="truncate font-bold" dir="auto">
-                  {p.user_id === room.owner_id && '👑 '}{p.name}{p.user_id === me && <span className="text-ink/50"> ({d.you})</span>}
+                <div className="flex items-center gap-1.5 truncate font-bold">
+                  <span className="truncate" dir="auto">{p.name}</span>
+                  {p.user_id === me && <span className="text-xs font-semibold text-ink/40">({d.you})</span>}
+                  {p.user_id === room.owner_id && <span className="rounded-full bg-sun/20 px-2 py-0.5 text-[10px] font-black text-amber-700">👑 {d.host}</span>}
                 </div>
                 <div className="text-xs text-ink/50">
                   {room.settings.mode === 'competitive' ? `${p.score} ${d.pts}` : ''}
@@ -203,18 +197,18 @@ export function Room({ roomId, me, onExit }: { roomId: string; me: string; onExi
               </div>
               {isOwner && p.user_id !== me && (
                 <div className="flex gap-1.5">
-                  <Button
-                    size="sm" variant="secondary" title={d.makeHost} aria-label={d.makeHost}
+                  <button
+                    className="grid h-9 w-9 place-items-center rounded-xl bg-paper text-sm shadow-soft" title={d.makeHost} aria-label={d.makeHost}
                     onClick={() => setConfirm({ text: t(d.makeHostConfirm, { name: p.name }), action: () => void run(() => api.makeHost(roomId, p.user_id)) })}
                   >
                     👑
-                  </Button>
-                  <Button
-                    size="sm" variant="secondary"
+                  </button>
+                  <button
+                    className="h-9 rounded-xl bg-paper px-3 text-xs font-bold text-rose-600 shadow-soft"
                     onClick={() => setConfirm({ text: t(d.kickConfirm, { name: p.name }), danger: true, action: () => void run(() => api.kick(roomId, p.user_id)) })}
                   >
                     {d.kick}
-                  </Button>
+                  </button>
                 </div>
               )}
             </div>
@@ -222,7 +216,7 @@ export function Room({ roomId, me, onExit }: { roomId: string; me: string; onExi
         </div>
         {isOwner && inGame && (
           <Button
-            variant="danger" className="mt-4 w-full"
+            variant="danger" className="mt-5 w-full"
             onClick={() => setConfirm({ text: d.endGameConfirm, danger: true, action: () => void run(() => api.endGame(roomId)) })}
           >
             {d.endGame}

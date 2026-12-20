@@ -3,7 +3,7 @@ import { useI18n } from '../lib/i18n';
 import { questionEnd } from '../lib/game';
 import type { RoundInfo, Bilingual } from '../lib/types';
 
-// big "Who's most likely to … ?" card
+// the "Who's most likely to … ?" card, coral with white text
 export function QuestionCard({ question, custom, author, category, big }: {
   question: Bilingual; custom?: boolean; author?: string | null; category?: RoundInfo['category']; big?: boolean;
 }) {
@@ -14,25 +14,27 @@ export function QuestionCard({ question, custom, author, category, big }: {
   const prefix = arabic ? 'من الأكثر احتمالاً أن' : "Who's most likely to";
   return (
     <motion.div
-      initial={{ rotateX: 70, opacity: 0, y: 20 }}
-      animate={{ rotateX: 0, opacity: 1, y: 0 }}
-      transition={{ type: 'spring', damping: 15, stiffness: 120 }}
-      style={{ transformPerspective: 900 }}
-      className="relative overflow-hidden rounded-2xl border-[3px] border-ink bg-amber-300 pop-shadow-lg"
+      initial={{ y: 24, opacity: 0, scale: 0.96 }}
+      animate={{ y: 0, opacity: 1, scale: 1 }}
+      transition={{ type: 'spring', damping: 18, stiffness: 180 }}
+      className={`hero-grad relative overflow-hidden text-white shadow-lift ${big ? 'rounded-[32px] px-6 pb-10 pt-6' : 'rounded-3xl px-5 pb-5 pt-4'}`}
     >
-      <div className={`relative overflow-hidden stripes text-center ${big ? 'px-6 py-9 sm:py-12' : 'px-5 py-5'}`}>
-                <div className="relative">
-          <div className="mb-3 flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
-            {custom ? (
-              <span className="rounded-full border-2 border-ink bg-paper px-3 py-1 text-ink">✍️ {author ? d.playerQuestion.replace('{name}', author) : d.playerQuestionAnon}</span>
-            ) : category ? (
-              <span className="rounded-full border-2 border-ink bg-paper px-3 py-1 text-ink">{d.cats[category]}</span>
-            ) : null}
-          </div>
-          <div className={`font-extrabold text-ink/70 ${big ? 'text-lg sm:text-xl' : 'text-sm'}`} dir={arabic ? 'rtl' : 'ltr'}>{prefix}…</div>
-          <div className={`font-display leading-tight ${big ? 'mt-2 text-4xl sm:text-5xl' : 'mt-1 text-2xl sm:text-3xl'}`} dir={arabic ? 'rtl' : 'ltr'}>
-            {end}{arabic ? '؟' : '?'}
-          </div>
+      {/* soft shapes in the background */}
+      <div className="pointer-events-none absolute -end-10 -top-10 h-40 w-40 rounded-full bg-white/10" aria-hidden />
+      <div className="pointer-events-none absolute -bottom-14 -start-8 h-36 w-36 rounded-full bg-white/10" aria-hidden />
+      <div className={`pointer-events-none absolute end-4 font-black text-white/15 ${big ? 'bottom-0 text-[9rem] leading-none' : 'bottom-0 text-7xl leading-none'}`} aria-hidden>?</div>
+
+      <div className="relative">
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-bold">
+          {custom ? (
+            <span className="rounded-full bg-white/20 px-3 py-1">✍️ {author ? d.playerQuestion.replace('{name}', author) : d.playerQuestionAnon}</span>
+          ) : category ? (
+            <span className="rounded-full bg-white/20 px-3 py-1">{d.cats[category]}</span>
+          ) : null}
+        </div>
+        <div className={`font-semibold text-white/85 ${big ? 'text-lg' : 'text-sm'}`} dir={arabic ? 'rtl' : 'ltr'}>{prefix}…</div>
+        <div className={`font-display leading-tight ${big ? 'mt-2 text-[2.1rem] sm:text-5xl' : 'mt-1 text-xl sm:text-2xl'}`} dir={arabic ? 'rtl' : 'ltr'}>
+          {end}{arabic ? '؟' : '?'}
         </div>
       </div>
     </motion.div>
