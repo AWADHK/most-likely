@@ -66,7 +66,7 @@ export function VotingPhase({ data, roomId, me, run, isOnline }: PhaseProps) {
                   key={p.user_id}
                   type="button"
                   initial={{ opacity: 0, y: 14, scale: 0.9 }}
-                  animate={{ opacity: 1, y: 0, scale: selected ? 1.04 : 1 }}
+                  animate={{ opacity: self ? 0.4 : 1, y: 0, scale: selected ? 1.04 : 1 }}
                   transition={{ delay: i * 0.03 }}
                   whileTap={self ? undefined : { scale: 0.93 }}
                   onClick={() => {
@@ -77,7 +77,7 @@ export function VotingPhase({ data, roomId, me, run, isOnline }: PhaseProps) {
                   aria-pressed={selected}
                   aria-label={p.name}
                   className={`relative flex flex-col items-center gap-1.5 rounded-2xl border p-3 text-center transition ${
-                    self ? 'cursor-not-allowed border-white/5 bg-white/[0.02] opacity-40'
+                    self ? 'cursor-not-allowed border-white/5 bg-white/[0.02] grayscale'
                       : selected ? 'border-amber-300 bg-gradient-to-b from-amber-400/25 to-rose-500/20 shadow-xl shadow-amber-500/20'
                         : 'border-white/10 bg-white/[0.05] hover:bg-white/10'
                   }`}

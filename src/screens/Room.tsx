@@ -38,7 +38,7 @@ export function Room({ roomId, me, onExit }: { roomId: string; me: string; onExi
   const [playersOpen, setPlayersOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [seenChat, setSeenChat] = useState(0);
-  const [confirm, setConfirm] = useState<null | { text: string; action: () => void; danger?: boolean }>(null);
+  const [confirm, setConfirmRaw] = useState<null | { text: string; action: () => void; danger?: boolean }>(null);
 
   const phase = state?.room.phase;
   const lastPhase = useRef<string | undefined>(undefined);
@@ -87,6 +87,12 @@ export function Room({ roomId, me, onExit }: { roomId: string; me: string; onExi
   const roundLabel = room.settings.rounds > 0
     ? t(d.round, { n: room.round_no, total: room.settings.rounds })
     : t(d.roundNoLimit, { n: room.round_no });
+
+  // close the players sheet first so the confirm box isnt hidden behind it
+  const setConfirm = (c: null | { text: string; action: () => void; danger?: boolean }) => {
+    if (c) setPlayersOpen(false);
+    setConfirmRaw(c);
+  };
 
   const leave = () => setConfirm({
     text: d.leaveConfirm, danger: true,

@@ -26,8 +26,9 @@ export function QuestionPhase({ data, roomId, isOwner, run }: PhaseProps) {
       <div className="flex flex-col items-center gap-3 text-center">
         <motion.div
           key={left}
-          initial={{ scale: 1.6, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
+          initial={{ scale: 1.4 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 0.25 }}
           className="font-display text-7xl tabular-nums text-white/90"
         >
           {left}
